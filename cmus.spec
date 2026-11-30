@@ -2,13 +2,13 @@
 
 # Pick git head and avoid to have too many patches
 %define	gitcommit	56446f70e86445caa96f6f4f0188f175fc1fd9a0
-%define	gitdate	20251212
+%define	gitdate	0
 
 Summary:	A powerful ncurses-based music player
 Name:	cmus
-Version:	2.12.0
-Release:	9
-License:	GPLv2+
+Version:		2.13.0
+Release:		1
+License:		GPL-2.0-or-later
 Group:	Sound
 Url:		https://cmus.github.io/
 %if %{gitdate}
@@ -21,8 +21,8 @@ Patch1:	cmus-ttman-fpic.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
+BuildRequires:	slibtool
 BuildRequires:	libmp4v2-devel
 BuildRequires:	libmpcdec-devel
 BuildRequires:	pkgconfig(alsa)
@@ -78,7 +78,7 @@ lists.
 #----------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n %{name}-%{gitdate}
+%autosetup -p1
 
 
 %build
@@ -91,6 +91,7 @@ lists.
 	mandir="%{_mandir}" \
 	CONFIG_MIKMOD=y \
 	CONFIG_ROAR=n \
+	CONFIG_ARTS=n \
 	DEBUG=0
 
 # Doc/ttman is a host helper; lld defaults to PIE and needs PIC objects
